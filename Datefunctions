@@ -1,0 +1,34 @@
+import streamlit as st
+from datetime import datetime, date
+
+# --- Function Definitions ---
+def is_leap_year(year):
+    """Returns True if leap year, else False."""
+    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+
+def calculate_age(birth_date):
+    """Returns age in years from birth date."""
+    today = date.today()
+    age = today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))
+    return age
+
+# --- Streamlit UI ---
+st.set_page_config(page_title="Date Functions", page_icon="📅")
+st.title("📅 Date Functions")
+st.write("Check if a year is a **leap year** and **calculate age** from date of birth.")
+
+# Leap Year Check
+st.subheader("🔢 Leap Year Checker")
+year_input = st.number_input("Enter a year", min_value=1, step=1, format="%d")
+if st.button("Check Leap Year"):
+    if is_leap_year(year_input):
+        st.success(f"✅ {int(year_input)} is a Leap Year.")
+    else:
+        st.warning(f"❌ {int(year_input)} is NOT a Leap Year.")
+
+# Age Calculator
+st.subheader("🎂 Age Calculator")
+dob = st.date_input("Select your date of birth")
+if st.button("Calculate Age"):
+    age = calculate_age(dob)
+    st.info(f"🧓 You are {age} years old.")
